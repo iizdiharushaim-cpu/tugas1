@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pesan Rahasia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .hasil {
+      color: red; /* tulisan merah */
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Pesan Rahasia</h2>
+
+  <!-- Input pesan -->
+  <input type="text" id="pesan" placeholder="Tulis pesan...">
+  <br><br>
+
+  <!-- Input kata kunci -->
+  <input type="password" id="kunci" placeholder="Masukkan kata kunci">
+  <br><br>
+
+  <!-- Tombol -->
+  <button onclick="kirimPesan()">Kirim</button>
+  <button onclick="bukaPesan()">Buka Pesan</button>
+
+  <!-- Hasil -->
+  <p class="hasil" id="output"></p>
+
+  <script>
+    let pesanAsli = "";
+    let kataKunci = "12345"; // kata kunci default
+
+    function encode(teks) {
+      // ubah ke emoji sederhana
+      return teks.split("").map(() => "🔒").join("");
+    }
+
+    function kirimPesan() {
+      let input = document.getElementById("pesan").value;
+      pesanAsli = input;
+      document.getElementById("output").innerText = encode(input);
+    }
+
+    function bukaPesan() {
+      let inputKunci = document.getElementById("kunci").value;
+
+      if (inputKunci === kataKunci) {
+        document.getElementById("output").innerText = pesanAsli;
+      } else {
+        alert("Kata kunci salah!");
+      }
+    }
+  </script>
+
+</body>
+</html>
